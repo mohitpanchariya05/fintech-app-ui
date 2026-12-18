@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>PayMitra — UPI Payments App Concept | UI/UX Portfolio</title>
+<meta name="description" content="PayMitra is a fictional UPI payments app concept designed as a UI/UX portfolio project. No real money moves.">
+<style>
+:root{
+  --indigo-950:#150B36; --indigo-900:#1E124E; --indigo-800:#2A1A6B;
+  --violet-600:#6D28D9; --violet-500:#7C3AED; --violet-100:#EDE9FE; --violet-50:#F5F3FF;
+  --mint-400:#2EE6A8; --mint-500:#10C98D; --mint-100:#D9FBEE;
+  --ink:#1A1533; --muted:#6F6A8A; --faint:#9B96B5;
+  --bg:#F3F1FD; --surface:#FFFFFF; --line:#E7E3F7;
+  --red:#E11D48; --red-bg:#FFF1F2; --amber:#D97706; --amber-bg:#FFFBEB;
+  --radius-lg:24px; --radius-md:18px; --radius-sm:12px;
+  --shadow:0 12px 32px rgba(30,18,78,.12); --shadow-sm:0 4px 16px rgba(30,18,78,.08);
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:
+  radial-gradient(700px 420px at 12% -5%,rgba(124,58,237,.28),transparent 60%),
+  radial-gradient(700px 420px at 95% 10%,rgba(46,230,168,.20),transparent 60%),
+  var(--indigo-950);color:var(--ink);min-height:100vh}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+input{font-family:inherit}
+:focus-visible{outline:3px solid var(--mint-400);outline-offset:2px;border-radius:8px}
+svg{display:block}
+
+/* ---------- Page shell (desktop framing, mobile-first app) ---------- */
+.page{max-width:1080px;margin:0 auto;padding:28px 18px 48px;display:grid;gap:28px}
+@media(min-width:920px){.page{grid-template-columns:1fr 430px;align-items:start;padding-top:56px}}
+.intro{color:#EDE9FE;padding-top:8px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mint-400);border:1px solid rgba(46,230,168,.45);padding:7px 12px;border-radius:999px}
+.intro h1{font-size:clamp(36px,6vw,58px);line-height:1.02;letter-spacing:-.03em;margin:20px 0 14px;color:#fff}
+.intro h1 em{font-style:normal;color:var(--mint-400)}
+.intro p{color:#C9C2EC;font-size:17px;line-height:1.65;max-width:52ch}
+.intro ul{list-style:none;margin:24px 0;display:grid;gap:12px}
+.intro li{display:flex;gap:12px;align-items:flex-start;color:#EDE9FE;font-size:15px;line-height:1.5}
+.intro li svg{flex:none;margin-top:2px;color:var(--mint-400)}
+.intro .note{font-size:13px;color:#9B96C9;border-top:1px solid rgba(255,255,255,.14);padding-top:16px;line-height:1.6}
+.swatches{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.swatch{width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.25)}
+@media(max-width:919px){.intro{order:2}.phone-wrap{order:1}}
+
+/* ---------- Phone ---------- */
+.phone-wrap{width:100%;max-width:430px;margin:0 auto}
+.phone{background:var(--bg);border-radius:38px;overflow:hidden;box-shadow:0 32px 80px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.14);position:relative;display:flex;flex-direction:column;height:min(880px,calc(100dvh - 40px));min-height:640px}
+@media(max-width:520px){.page{padding:0}.phone{border-radius:0;height:100dvh;min-height:0;box-shadow:none}.intro{padding:24px 20px 8px}}
+
+/* ---------- Dark header ---------- */
+.header{background:linear-gradient(150deg,var(--indigo-950) 0%,var(--indigo-800) 58%,var(--violet-600) 130%);color:#fff;padding:20px 20px 54px;position:relative;overflow:hidden;flex:none}
+.header::after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(46,230,168,.32),transparent 65%);right:-90px;top:-110px;pointer-events:none}
+.header-row{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em}
+.brand-mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--mint-400),#7CF2CD);display:grid;place-items:center;color:var(--indigo-950)}
+.concept-tag{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);padding:5px 9px;border-radius:999px;color:#EDE9FE}
+.icon-btn{width:40px;height:40px;border-radius:13px;background:rgba(255,255,255,.12);display:grid;place-items:center;color:#fff;position:relative}
+.icon-btn .dot{position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:50%;background:var(--mint-400);border:2px solid var(--indigo-900)}
+.greeting{margin-top:22px;position:relative;z-index:1;display:flex;align-items:center;gap:13px}
+.avatar{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,#A78BFA,var(--violet-600));display:grid;place-items:center;font-weight:800;font-size:17px;border:2px solid rgba(255,255,255,.35)}
+.greeting small{display:block;color:#C9C2EC;font-size:13px}
+.greeting strong{font-size:17px;letter-spacing:-.01em}
+
+/* ---------- Screens ---------- */
+.screens{flex:1;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.screens::-webkit-scrollbar{display:none}
+.screen{display:none;padding:0 18px 28px;animation:rise .32s ease both}
+.screen.active{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.screen{animation:none}html{scroll-behavior:auto}}
+
+/* Balance card overlaps header */
+.balance-card{background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow);padding:20px;margin-top:-38px;position:relative;z-index:2}
+.balance-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.balance-top span{font-size:13px;font-weight:600;color:var(--muted)}
+.eye-btn{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--violet-600);background:var(--violet-50);padding:7px 11px;border-radius:999px}
+.balance-amount{font-size:38px;font-weight:800;letter-spacing:-.035em;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.balance-sub{font-size:13px;color:var(--muted)}
+.upi-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px;padding-top:15px;border-top:1px dashed var(--line)}
+.upi-row code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;font-weight:700;color:var(--indigo-900);background:var(--violet-50);padding:7px 10px;border-radius:9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.copy-btn{font-size:13px;font-weight:800;color:var(--mint-500);flex:none;padding:8px 4px}
+
+.section-head{display:flex;justify-content:space-between;align-items:baseline;margin:26px 2px 13px}
+.section-head h2{font-size:16.5px;letter-spacing:-.015em}
+.section-head button{font-size:13px;font-weight:700;color:var(--violet-600)}
+
+/* Quick actions */
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.action{background:var(--surface);border-radius:var(--radius-md);padding:15px 6px 12px;display:flex;flex-direction:column;align-items:center;gap:9px;font-size:12px;font-weight:700;box-shadow:var(--shadow-sm);transition:transform .15s ease}
+.action:active{transform:scale(.96)}
+.action .ic{width:46px;height:46px;border-radius:15px;display:grid;place-items:center}
+.ic-violet{background:var(--violet-100);color:var(--violet-600)}
+.ic-mint{background:var(--mint-100);color:#07875F}
+.ic-amber{background:var(--amber-bg);color:var(--amber)}
+.ic-rose{background:var(--red-bg);color:var(--red)}
+
+/* People */
+.people{display:flex;gap:16px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:none}
+.people::-webkit-scrollbar{display:none}
+.person{flex:none;display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--ink);width:60px;text-align:center}
+.person .p-av{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:16px}
+.person small{color:var(--faint);font-weight:600}
+
+/* Insight banner */
+.insight{margin-top:22px;border-radius:var(--radius-lg);padding:18px;background:linear-gradient(135deg,var(--indigo-900),var(--violet-600));color:#fff;display:flex;gap:14px;align-items:flex-start}
+.insight .ic{flex:none;width:42px;height:42px;border-radius:13px;background:rgba(46,230,168,.2);color:var(--mint-400);display:grid;place-items:center}
+.insight strong{display:block;font-size:15px;margin-bottom:3px}
+.insight p{font-size:13px;line-height:1.55;color:#D8D2F5}
+.meter{height:7px;border-radius:99px;background:rgba(255,255,255,.22);margin-top:11px;overflow:hidden}
+.meter i{display:block;height:100%;width:64%;border-radius:99px;background:linear-gradient(90deg,var(--mint-400),#7CF2CD)}
+
+/* Transactions */
+.tx-list{background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);overflow:hidden}
+.tx{display:flex;align-items:center;gap:13px;padding:15px 16px;width:100%;text-align:left}
+.tx + .tx{border-top:1px solid #F0EDFB}
+.tx .t-av{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:14px}
+.tx .t-main{flex:1;min-width:0}
+.tx .t-name{font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx .t-meta{font-size:12px;color:var(--faint);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx .t-amt{font-weight:800;font-size:14.5px;font-variant-numeric:tabular-nums;text-align:right}
+.tx .t-status{font-size:11px;font-weight:700;margin-top:2px;text-align:right}
+.amt-out{color:var(--ink)} .amt-in{color:#07875F} .amt-failed{color:var(--faint);text-decoration:line-through}
+.st-ok{color:var(--mint-500)} .st-fail{color:var(--red)}
+.empty{padding:36px 20px;text-align:center;color:var(--muted);font-size:14px;line-height:1.6}
+.empty strong{display:block;color:var(--ink);font-size:15.5px;margin-bottom:4px}
+
+/* Search + filters */
+.search{display:flex;align-items:center;gap:10px;background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:0 15px;margin-top:-38px;position:relative;z-index:2;box-shadow:var(--shadow-sm);color:var(--faint)}
+.search input{flex:1;border:0;outline:0;height:52px;font-size:15px;background:none;color:var(--ink);min-width:0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:16px 2px 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;padding:9px 16px;border-radius:999px;background:var(--surface);border:1.5px solid var(--line);font-size:13.5px;font-weight:700;color:var(--muted);transition:all .15s}
+.chip[aria-pressed="true"]{background:var(--indigo-900);border-color:var(--indigo-900);color:#fff}
+.summary-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.summary{background:var(--surface);border-radius:var(--radius-md);padding:15px;box-shadow:var(--shadow-sm)}
+.summary span{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.summary strong{display:block;font-size:20px;letter-spacing:-.02em;margin-top:5px;font-variant-numeric:tabular-nums}
+
+/* Forms (Send) */
+.card{background:var(--surface);border-radius:var(--radius-lg);box-shadow:var(--shadow);padding:20px;margin-top:-38px;position:relative;z-index:2}
+.card.flat{box-shadow:var(--shadow-sm);margin-top:14px}
+.card h2{font-size:18px;letter-spacing:-.02em}
+.card .sub{font-size:13.5px;color:var(--muted);line-height:1.55;margin-top:5px}
+.field{margin-top:18px}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:8px}
+.field .hint{font-size:12px;color:var(--faint);margin-top:6px}
+.input-wrap{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:15px;padding:0 15px;background:#FCFBFF;transition:border-color .15s}
+.input-wrap:focus-within{border-color:var(--violet-500);background:#fff}
+.input-wrap.invalid{border-color:var(--red);background:var(--red-bg)}
+.input-wrap input{flex:1;border:0;outline:0;height:54px;font-size:15.5px;background:none;color:var(--ink);min-width:0;font-weight:600}
+.input-wrap .prefix{font-weight:800;color:var(--violet-600);font-size:17px}
+.error-msg{display:none;font-size:12.5px;color:var(--red);font-weight:600;margin-top:7px}
+.error-msg.show{display:block}
+.amount-chips{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
+.amount-chip{padding:8px 14px;border-radius:999px;background:var(--violet-50);color:var(--violet-600);font-size:13px;font-weight:800}
+.amount-chip:active{background:var(--violet-100)}
+.cta{width:100%;height:56px;border-radius:17px;background:linear-gradient(135deg,var(--violet-600),var(--indigo-800));color:#fff;font-size:16px;font-weight:800;letter-spacing:-.01em;margin-top:22px;box-shadow:0 12px 24px rgba(109,40,217,.32);transition:transform .15s,opacity .15s;display:flex;align-items:center;justify-content:center;gap:9px}
+.cta:active{transform:scale(.985)}
+.cta:disabled{opacity:.45;box-shadow:none;cursor:not-allowed}
+.secure-note{display:flex;gap:8px;justify-content:center;align-items:center;font-size:12px;color:var(--faint);margin-top:14px;font-weight:600}
+.recent-payees{margin-top:6px}
+.payee{display:flex;align-items:center;gap:13px;width:100%;text-align:left;padding:13px 16px}
+.payee + .payee{border-top:1px solid #F0EDFB}
+.payee .p-av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;flex:none}
+.payee strong{font-size:14.5px;display:block}
+.payee small{color:var(--faint);font-size:12.5px}
+
+/* Cards screen */
+.bank-card{border-radius:26px;padding:22px;color:#fff;background:linear-gradient(140deg,var(--indigo-950),var(--indigo-800) 45%,var(--violet-600));box-shadow:var(--shadow);margin-top:-38px;position:relative;z-index:2;overflow:hidden;transition:filter .3s,opacity .3s}
+.bank-card::after{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(46,230,168,.35),transparent 65%);right:-80px;bottom:-110px}
+.bank-card.frozen{filter:grayscale(.85);opacity:.75}
+.bank-card .bc-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.bank-card .bc-brand{font-weight:800;letter-spacing:-.01em}
+.frozen-badge{display:none;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--mint-400);color:var(--indigo-950);padding:5px 10px;border-radius:999px}
+.bank-card.frozen .frozen-badge{display:inline-block}
+.chip-art{width:44px;height:32px;border-radius:8px;background:linear-gradient(135deg,#FDE68A,#F59E0B);margin:26px 0 16px;position:relative;z-index:1}
+.bc-number{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:19px;letter-spacing:.14em;position:relative;z-index:1}
+.bc-bottom{display:flex;gap:34px;margin-top:20px;position:relative;z-index:1}
+.bc-bottom small{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#B9B2E6;margin-bottom:3px}
+.bc-bottom strong{font-size:14px}
+.setting{display:flex;align-items:center;gap:14px;padding:16px}
+.setting + .setting{border-top:1px solid #F0EDFB}
+.setting .ic{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center}
+.setting .s-main{flex:1;min-width:0}
+.setting strong{font-size:14.5px;display:block}
+.setting small{font-size:12.5px;color:var(--muted);line-height:1.45;display:block;margin-top:2px}
+.switch{flex:none;width:52px;height:30px;border-radius:999px;background:#DDD8F3;position:relative;transition:background .2s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:transform .2s}
+.switch[aria-checked="true"]{background:var(--mint-500)}
+.switch[aria-checked="true"]::after{transform:translateX(22px)}
+.limit-row{padding:16px}
+.limit-row .l-head{display:flex;justify-content:space-between;font-size:14px;font-weight:700}
+.limit-row .l-head span{color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+.limit-bar{height:8px;border-radius:99px;background:var(--violet-100);margin-top:11px;overflow:hidden}
+.limit-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--violet-500),var(--mint-400))}
+
+/* ---------- Bottom tab bar ---------- */
+.tabbar{flex:none;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:8px 10px calc(10px + env(safe-area-inset-bottom))}
+.tab{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px 6px;border-radius:16px;font-size:11.5px;font-weight:700;color:var(--faint);transition:color .15s,background .15s}
+.tab[aria-selected="true"]{color:var(--violet-600);background:var(--violet-50)}
+.tab .tab-ic{position:relative}
+.tab .badge{position:absolute;top:-5px;right:-11px;min-width:17px;height:17px;padding:0 4px;border-radius:99px;background:var(--mint-500);color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center}
+
+/* ---------- Modal + toast ---------- */
+.overlay{position:absolute;inset:0;background:rgba(21,11,54,.62);backdrop-filter:blur(3px);display:none;align-items:flex-end;z-index:20}
+.overlay.open{display:flex}
+.sheet{background:#fff;width:100%;border-radius:28px 28px 0 0;padding:14px 22px calc(24px + env(safe-area-inset-bottom));animation:sheetUp .3s ease both;max-height:92%;overflow-y:auto}
+@keyframes sheetUp{from{transform:translateY(36px);opacity:0}to{transform:none;opacity:1}}
+.grabber{width:42px;height:5px;border-radius:99px;background:#E2DEF5;margin:0 auto 18px}
+.sheet h3{font-size:19px;letter-spacing:-.02em;text-align:center}
+.sheet .sheet-sub{text-align:center;color:var(--muted);font-size:13.5px;margin-top:5px}
+.confirm-amount{text-align:center;font-size:42px;font-weight:800;letter-spacing:-.035em;margin:20px 0 4px;font-variant-numeric:tabular-nums}
+.confirm-to{text-align:center;color:var(--muted);font-size:14px}
+.confirm-to strong{color:var(--ink)}
+.detail-list{margin:20px 0 4px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.detail-list div{display:flex;justify-content:space-between;gap:16px;padding:13px 15px;font-size:13.5px}
+.detail-list div + div{border-top:1px solid #F0EDFB}
+.detail-list dt{color:var(--muted);font-weight:600}
+.detail-list dd{font-weight:700;text-align:right;word-break:break-all}
+.btn-row{display:grid;grid-template-columns:1fr 1.6fr;gap:10px;margin-top:18px}
+.btn-ghost{height:54px;border-radius:16px;border:1.5px solid var(--line);font-weight:800;font-size:15px;color:var(--ink)}
+.btn-row .cta{margin-top:0;height:54px}
+.spinner{width:20px;height:20px;border-radius:50%;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.success-icon{width:82px;height:82px;border-radius:50%;background:var(--mint-100);color:#07875F;display:grid;place-items:center;margin:8px auto 16px;animation:pop .4s ease both}
+@keyframes pop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+.toast{position:absolute;left:50%;bottom:104px;transform:translate(-50%,16px);background:var(--indigo-950);color:#fff;font-size:13.5px;font-weight:700;padding:12px 18px;border-radius:999px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:all .25s;z-index:30;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Portfolio framing (outside the app) -->
+  <aside class="intro">
+    <span class="eyebrow">UI/UX Portfolio · Concept Work</span>
+    <h1>PayMitra — UPI payments, <em>without the friction.</em></h1>
+    <p>A fictional UPI payments app for India, designed and built as a self-initiated portfolio project. PayMitra is not a real company and no real money moves — every name, balance and transaction on this screen is sample data.</p>
+    <ul>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Try the send flow:</strong> open Send, enter any UPI ID and amount, then confirm — the payment appears in Transactions and your balance updates.</span></li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Privacy first:</strong> hide your balance with one tap, freeze your card instantly from the Cards tab.</span></li>
+      <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Find anything fast:</strong> search and filter transaction history by sent, received or failed.</span></li>
+    </ul>
+    <div class="swatches" aria-label="Design system colours">
+      <span class="swatch" style="background:#150B36" title="Indigo 950 #150B36"></span>
+      <span class="swatch" style="background:#2A1A6B" title="Indigo 800 #2A1A6B"></span>
+      <span class="swatch" style="background:#7C3AED" title="Violet 500 #7C3AED"></span>
+      <span class="swatch" style="background:#2EE6A8" title="Mint 400 #2EE6A8"></span>
+      <span class="swatch" style="background:#F3F1FD" title="Background #F3F1FD"></span>
+    </div>
+    <p class="note">Designed &amp; built by Mohit Panchariya as concept work. Single HTML file, no frameworks, no external assets — see README.md for the full UX case study and design system.</p>
+  </aside>
+
+  <!-- App -->
+  <div class="phone-wrap">
+    <div class="phone" id="app">
+      <header class="header">
+        <div class="header-row">
+          <div class="brand">
+            <span class="brand-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span>
+            PayMitra
+          </div>
+          <span class="concept-tag">Concept</span>
+          <button class="icon-btn" id="bellBtn" aria-label="Notifications, 2 unread">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            <span class="dot" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="greeting">
+          <span class="avatar" aria-hidden="true">AR</span>
+          <div>
+            <small id="greetingText">Namaste,</small>
+            <strong>Aarav Sharma</strong>
+          </div>
+        </div>
+      </header>
+
+      <main class="screens" id="screens">
+
+        <!-- ============ HOME ============ -->
+        <section class="screen active" id="screen-home" aria-label="Home">
+          <div class="balance-card">
+            <div class="balance-top">
+              <span>HDFC Bank ···· 4821 balance</span>
+              <button class="eye-btn" id="balanceToggle" aria-pressed="false">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                <span id="balanceToggleText">Hide</span>
+              </button>
+            </div>
+            <p class="balance-amount" id="balanceAmount">₹48,250.75</p>
+            <p class="balance-sub" id="balanceSub">Updated just now · UPI enabled</p>
+            <div class="upi-row">
+              <code id="myUpi">aarav.sharma@paymitra</code>
+              <button class="copy-btn" id="copyUpi">Copy UPI ID</button>
+            </div>
+          </div>
+
+          <div class="section-head"><h2>Quick actions</h2></div>
+          <div class="actions">
+            <button class="action" data-goto="send"><span class="ic ic-violet"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg></span>Send</button>
+            <button class="action" id="scanBtn"><span class="ic ic-mint"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 12h10"/></svg></span>Scan QR</button>
+            <button class="action" id="billsBtn"><span class="ic ic-amber"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></span>Bills</button>
+            <button class="action" id="requestBtn"><span class="ic ic-rose"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span>Request</button>
+          </div>
+
+          <div class="section-head"><h2>Pay people</h2><button data-goto="send">See all</button></div>
+          <div class="people" id="peopleRow"></div>
+
+          <div class="insight">
+            <span class="ic"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></span>
+            <div>
+              <strong>December spending: ₹12,840</strong>
+              <p>64% of your ₹20,000 monthly budget. Food delivery is your top category this month.</p>
+              <div class="meter" aria-hidden="true"><i></i></div>
+            </div>
+          </div>
+
+          <div class="section-head"><h2>Recent activity</h2><button data-goto="transactions">View all</button></div>
+          <div class="tx-list" id="recentList"></div>
+        </section>
+
+        <!-- ============ SEND ============ -->
+        <section class="screen" id="screen-send" aria-label="Send money">
+          <form class="card" id="sendForm" novalidate>
+            <h2>Send money</h2>
+            <p class="sub">Instant UPI transfer to any bank. No fees, ever — in this concept, at least.</p>
+
+            <div class="field">
+              <label for="upiInput">UPI ID or mobile number</label>
+              <div class="input-wrap" id="upiWrap">
+                <input id="upiInput" type="text" inputmode="email" autocomplete="off" placeholder="name@bank or 98765 43210" aria-describedby="upiError upiHint">
+              </div>
+              <p class="error-msg" id="upiError" role="alert"></p>
+              <p class="hint" id="upiHint">Try <strong>priya@okhdfc</strong> or tap a recent payee below.</p>
+            </div>
+
+            <div class="field">
+              <label for="amountInput">Amount</label>
+              <div class="input-wrap" id="amountWrap">
+                <span class="prefix">₹</span>
+                <input id="amountInput" type="number" inputmode="decimal" min="1" max="100000" step="any" placeholder="0" aria-describedby="amountError">
+              </div>
+              <p class="error-msg" id="amountError" role="alert"></p>
+              <div class="amount-chips">
+                <button type="button" class="amount-chip" data-amount="100">₹100</button>
+                <button type="button" class="amount-chip" data-amount="500">₹500</button>
+                <button type="button" class="amount-chip" data-amount="1000">₹1,000</button>
+                <button type="button" class="amount-chip" data-amount="5000">₹5,000</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="noteInput">Note <span style="color:var(--faint);font-weight:600">(optional)</span></label>
+              <div class="input-wrap">
+                <input id="noteInput" type="text" maxlength="60" placeholder="Rent, dinner, thanks!">
+              </div>
+            </div>
+
+            <button class="cta" type="submit" id="reviewBtn">
+              Review payment
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+            <p class="secure-note">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              Concept demo — no real payment is processed
+            </p>
+          </form>
+
+          <div class="section-head"><h2>Recent payees</h2></div>
+          <div class="tx-list recent-payees" id="payeeList"></div>
+        </section>
+
+        <!-- ============ TRANSACTIONS ============ -->
+        <section class="screen" id="screen-transactions" aria-label="Transactions">
+          <div class="search">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="txSearch" type="search" placeholder="Search name, UPI ID or note" aria-label="Search transactions">
+          </div>
+
+          <div class="chips" role="group" aria-label="Filter transactions">
+            <button class="chip" data-filter="all" aria-pressed="true">All</button>
+            <button class="chip" data-filter="sent" aria-pressed="false">Sent</button>
+            <button class="chip" data-filter="received" aria-pressed="false">Received</button>
+            <button class="chip" data-filter="failed" aria-pressed="false">Failed</button>
+          </div>
+
+          <div class="summary-row">
+            <div class="summary"><span>Money in · Dec</span><strong style="color:#07875F" id="sumIn">₹0</strong></div>
+            <div class="summary"><span>Money out · Dec</span><strong id="sumOut">₹0</strong></div>
+          </div>
+
+          <div class="section-head"><h2 id="txCount">All transactions</h2></div>
+          <div class="tx-list" id="txList"></div>
+        </section>
+
+        <!-- ============ CARDS ============ -->
+        <section class="screen" id="screen-cards" aria-label="Cards">
+          <div class="bank-card" id="bankCard">
+            <div class="bc-top">
+              <span class="bc-brand">PayMitra RuPay</span>
+              <span class="frozen-badge">Frozen</span>
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M6 8.5a5 5 0 0 1 0 7M9.5 6a9 9 0 0 1 0 12M13 3.5a13 13 0 0 1 0 17"/></svg>
+            </div>
+            <div class="chip-art" aria-hidden="true"></div>
+            <p class="bc-number" id="cardNumber">6521&nbsp;&nbsp;••••&nbsp;&nbsp;••••&nbsp;&nbsp;4821</p>
+            <div class="bc-bottom">
+              <div><small>Card holder</small><strong>AARAV SHARMA</strong></div>
+              <div><small>Expires</small><strong>09 / 29</strong></div>
+              <div><small>Type</small><strong>Virtual</strong></div>
+            </div>
+          </div>
+
+          <div class="card flat" style="padding:4px 0">
+            <div class="setting">
+              <span class="ic ic-mint"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 2v20M4 6l16 12M20 6 4 18M12 2l-2.5 3M12 2l2.5 3M12 22l-2.5-3M12 22l2.5-3"/></svg></span>
+              <div class="s-main"><strong>Freeze card</strong><small id="freezeHint">Instantly block all card payments. UPI keeps working.</small></div>
+              <button class="switch" id="freezeToggle" role="switch" aria-checked="false" aria-label="Freeze card"></button>
+            </div>
+            <div class="setting">
+              <span class="ic ic-violet"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></span>
+              <div class="s-main"><strong>Online payments</strong><small>Allow e-commerce and in-app purchases.</small></div>
+              <button class="switch setting-switch" role="switch" aria-checked="true" aria-label="Online payments" data-label="Online payments"></button>
+            </div>
+            <div class="setting">
+              <span class="ic ic-amber"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg></span>
+              <div class="s-main"><strong>ATM withdrawals</strong><small>Allow cash withdrawals at ATMs.</small></div>
+              <button class="switch setting-switch" role="switch" aria-checked="false" aria-label="ATM withdrawals" data-label="ATM withdrawals"></button>
+            </div>
+            <div class="setting">
+              <span class="ic ic-rose"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></span>
+              <div class="s-main"><strong>Show card number</strong><small>Reveal full number and CVV for 30 seconds.</small></div>
+              <button class="switch" id="revealToggle" role="switch" aria-checked="false" aria-label="Show card number"></button>
+            </div>
+          </div>
+
+          <div class="section-head"><h2>Monthly limits</h2></div>
+          <div class="card flat" style="padding:4px 0">
+            <div class="limit-row">
+              <div class="l-head">Card spending <span>₹18,400 of ₹50,000</span></div>
+              <div class="limit-bar"><i style="width:37%"></i></div>
+            </div>
+            <div class="limit-row" style="border-top:1px solid #F0EDFB">
+              <div class="l-head">UPI transfers <span>₹62,150 of ₹1,00,000</span></div>
+              <div class="limit-bar"><i style="width:62%"></i></div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Bottom tab bar -->
+      <nav class="tabbar" role="tablist" aria-label="Primary">
+        <button class="tab" role="tab" data-tab="home" aria-selected="true">
+          <span class="tab-ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg></span>Home
+        </button>
+        <button class="tab" role="tab" data-tab="send" aria-selected="false">
+          <span class="tab-ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg></span>Send
+        </button>
+        <button class="tab" role="tab" data-tab="transactions" aria-selected="false">
+          <span class="tab-ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span class="badge" id="txBadge" hidden>1</span></span>History
+        </button>
+        <button class="tab" role="tab" data-tab="cards" aria-selected="false">
+          <span class="tab-ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg></span>Cards
+        </button>
+      </nav>
+
+      <!-- Confirm / success sheet -->
+      <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+        <div class="sheet" id="sheet"></div>
+      </div>
+
+      <p class="toast" id="toast" role="status" aria-live="polite"></p>
+      <p class="sr-only" aria-live="polite" id="liveRegion"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* PayMitra concept — sample data only. No real payments. */
+var state = {
+  balance: 48250.75,
+  balanceHidden: false,
+  cardFrozen: false,
+  filter: "all",
+  query: "",
+  pending: null
+};
+
+var people = [
+  { name: "Priya Nair",    upi: "priya@okhdfc",        initials: "PN", color: "#7C3AED" },
+  { name: "Rohan Mehta",   upi: "rohan.mehta@okicici", initials: "RM", color: "#0E9F7A" },
+  { name: "Sneha Kulkarni",upi: "sneha.k@okaxis",      initials: "SK", color: "#D97706" },
+  { name: "Arjun Patel",   upi: "arjunp@oksbi",        initials: "AP", color: "#2563EB" },
+  { name: "Kavya Reddy",   upi: "kavya.r@okhdfc",      initials: "KR", color: "#DB2777" },
+  { name: "Vikram Singh",  upi: "vikram.s@okicici",    initials: "VS", color: "#4F46E5" }
+];
+
+var transactions = [
+  { id: 1, name: "Priya Nair",      upi: "priya@okhdfc",        note: "Dinner split",     amount: -850,   status: "success", when: "Today, 1:24 PM",     initials: "PN", color: "#7C3AED" },
+  { id: 2, name: "Salary — Nova Labs", upi: "payroll@novalabs", note: "December salary",  amount: 85000,  status: "success", when: "Today, 9:02 AM",     initials: "NL", color: "#0E9F7A" },
+  { id: 3, name: "Swiggy",          upi: "swiggy@okaxis",       note: "Order #8841",      amount: -642,   status: "success", when: "Yesterday, 8:47 PM", initials: "SW", color: "#EA580C" },
+  { id: 4, name: "Rohan Mehta",     upi: "rohan.mehta@okicici", note: "Movie tickets",    amount: 1200,   status: "success", when: "Yesterday, 6:15 PM", initials: "RM", color: "#0E9F7A" },
+  { id: 5, name: "BESCOM",          upi: "bescom@okhdfc",       note: "Electricity bill", amount: -1830,  status: "failed",  when: "16 Dec, 11:30 AM",   initials: "BE", color: "#D97706" },
+  { id: 6, name: "Kavya Reddy",     upi: "kavya.r@okhdfc",      note: "Rent share",       amount: -9500,  status: "success", when: "15 Dec, 10:05 AM",   initials: "KR", color: "#DB2777" },
+  { id: 7, name: "Arjun Patel",     upi: "arjunp@oksbi",        note: "Cab fare",         amount: 340,    status: "success", when: "14 Dec, 9:41 PM",    initials: "AP", color: "#2563EB" },
+  { id: 8, name: "Amazon India",    upi: "amazon@okicici",      note: "Refund — headphones", amount: 2499, status: "success", when: "13 Dec, 4:18 PM",  initials: "AM", color: "#B45309" }
+];
+
+function $(id) { return document.getElementById(id); }
+function inr(n) {
+  return "₹" + Math.abs(n).toLocaleString("en-IN", { minimumFractionDigits: (n % 1 ? 2 : 0), maximumFractionDigits: 2 });
+}
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+  });
+}
+var toastTimer = null;
+function toast(msg) {
+  var t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  $("liveRegion").textContent = msg;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2600);
+}
+
+/* ---------- Greeting by time of day ---------- */
+(function () {
+  var h = new Date().getHours();
+  $("greetingText").textContent = h < 12 ? "Suprabhat," : (h < 17 ? "Namaste," : "Shubh sandhya,");
+})();
+
+/* ---------- Tab navigation ---------- */
+function goTo(tab) {
+  document.querySelectorAll(".tab").forEach(function (b) {
+    b.setAttribute("aria-selected", b.dataset.tab === tab ? "true" : "false");
+  });
+  document.querySelectorAll(".screen").forEach(function (s) {
+    s.classList.toggle("active", s.id === "screen-" + tab);
+  });
+  $("screens").scrollTop = 0;
+  if (tab === "transactions") { $("txBadge").hidden = true; }
+}
+document.querySelectorAll(".tab").forEach(function (b) {
+  b.addEventListener("click", function () { goTo(b.dataset.tab); });
+});
+document.querySelectorAll("[data-goto]").forEach(function (b) {
+  b.addEventListener("click", function () { goTo(b.dataset.goto); });
+});
+
+/* ---------- Balance show / hide ---------- */
+function renderBalance() {
+  $("balanceAmount").textContent = state.balanceHidden ? "₹ • • • • • •" : inr(state.balance);
+  $("balanceToggleText").textContent = state.balanceHidden ? "Show" : "Hide";
+  $("balanceToggle").setAttribute("aria-pressed", state.balanceHidden ? "true" : "false");
+  $("balanceSub").textContent = state.balanceHidden ? "Balance hidden for privacy" : "Updated just now · UPI enabled";
+}
+$("balanceToggle").addEventListener("click", function () {
+  state.balanceHidden = !state.balanceHidden;
+  renderBalance();
+  toast(state.balanceHidden ? "Balance hidden" : "Balance visible");
+});
+$("copyUpi").addEventListener("click", function () {
+  var id = $("myUpi").textContent;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(id).then(function () { toast("UPI ID copied"); }, function () { toast(id); });
+  } else { toast(id); }
+});
+$("bellBtn").addEventListener("click", function () { toast("2 updates: salary credited, bill due tomorrow"); });
+$("scanBtn").addEventListener("click", function () { toast("QR scanner is a concept placeholder"); });
+$("billsBtn").addEventListener("click", function () { toast("Electricity bill ₹1,830 due tomorrow"); });
+$("requestBtn").addEventListener("click", function () { toast("Request link copied — share it to get paid"); });
+
+/* ---------- People + payees ---------- */
+function pickPayee(p) {
+  goTo("send");
+  $("upiInput").value = p.upi;
+  clearError("upi");
+  $("amountInput").focus();
+  toast("Paying " + p.name);
+}
+$("peopleRow").innerHTML = people.map(function (p, i) {
+  return '<button class="person" data-person="' + i + '" aria-label="Pay ' + escapeHtml(p.name) + '">' +
+    '<span class="p-av" style="background:' + p.color + '">' + p.initials + '</span>' +
+    escapeHtml(p.name.split(" ")[0]) + "<small>" + escapeHtml(p.upi.split("@")[1]) + "</small></button>";
+}).join("");
+$("payeeList").innerHTML = people.slice(0, 4).map(function (p, i) {
+  return '<button class="payee" data-person="' + i + '">' +
+    '<span class="p-av" style="background:' + p.color + '">' + p.initials + '</span>' +
+    "<span><strong>" + escapeHtml(p.name) + "</strong><small>" + escapeHtml(p.upi) + "</small></span></button>";
+}).join("");
+document.querySelectorAll("[data-person]").forEach(function (b) {
+  b.addEventListener("click", function () { pickPayee(people[Number(b.dataset.person)]); });
+});
+
+/* ---------- Transactions ---------- */
+function txRow(tx) {
+  var failed = tx.status === "failed";
+  var amtClass = failed ? "amt-failed" : (tx.amount > 0 ? "amt-in" : "amt-out");
+  var sign = tx.amount > 0 ? "+ " : "− ";
+  return '<div class="tx">' +
+    '<span class="t-av" style="background:' + tx.color + '1F;color:' + tx.color + '">' + tx.initials + "</span>" +
+    '<span class="t-main"><span class="t-name">' + escapeHtml(tx.name) + "</span>" +
+    '<span class="t-meta" style="display:block">' + escapeHtml(tx.when) + " · " + escapeHtml(tx.note) + "</span></span>" +
+    '<span><span class="t-amt ' + amtClass + '">' + sign + inr(tx.amount) + "</span>" +
+    '<span class="t-status ' + (failed ? "st-fail" : "st-ok") + '" style="display:block">' +
+    (failed ? "Failed · not debited" : (tx.amount > 0 ? "Received" : "Sent")) + "</span></span></div>";
+}
+function renderTransactions() {
+  var q = state.query.trim().toLowerCase();
+  var list = transactions.filter(function (tx) {
+    if (state.filter === "sent" && !(tx.amount < 0 && tx.status === "success")) return false;
+    if (state.filter === "received" && !(tx.amount > 0 && tx.status === "success")) return false;
+    if (state.filter === "failed" && tx.status !== "failed") return false;
+    if (q && (tx.name + " " + tx.upi + " " + tx.note).toLowerCase().indexOf(q) === -1) return false;
+    return true;
+  });
+  $("txList").innerHTML = list.length ? list.map(txRow).join("") :
+    '<div class="empty"><strong>No transactions found</strong>Try a different search or filter.</div>';
+  $("txCount").textContent = list.length + (list.length === 1 ? " transaction" : " transactions");
+  $("recentList").innerHTML = transactions.slice(0, 4).map(txRow).join("");
+  var sumIn = 0, sumOut = 0;
+  transactions.forEach(function (tx) {
+    if (tx.status !== "success") return;
+    if (tx.amount > 0) sumIn += tx.amount; else sumOut += Math.abs(tx.amount);
+  });
+  $("sumIn").textContent = inr(sumIn);
+  $("sumOut").textContent = inr(sumOut);
+}
+$("txSearch").addEventListener("input", function (e) { state.query = e.target.value; renderTransactions(); });
+document.querySelectorAll(".chip").forEach(function (chip) {
+  chip.addEventListener("click", function () {
+    state.filter = chip.dataset.filter;
+    document.querySelectorAll(".chip").forEach(function (c) {
+      c.setAttribute("aria-pressed", c === chip ? "true" : "false");
+    });
+    renderTransactions();
+  });
+});
+
+/* ---------- Send flow: validate → confirm → success ---------- */
+function setError(field, msg) {
+  $(field + "Wrap").classList.add("invalid");
+  var e = $(field + "Error"); e.textContent = msg; e.classList.add("show");
+}
+function clearError(field) {
+  $(field + "Wrap").classList.remove("invalid");
+  $(field + "Error").classList.remove("show");
+}
+["upi", "amount"].forEach(function (f) {
+  $(f + "Input").addEventListener("input", function () { clearError(f); });
+});
+document.querySelectorAll(".amount-chip").forEach(function (chip) {
+  chip.addEventListener("click", function () {
+    $("amountInput").value = chip.dataset.amount;
+    clearError("amount");
+  });
+});
+function nameFromUpi(upi) {
+  var known = people.filter(function (p) { return p.upi === upi; })[0];
+  if (known) return known.name;
+  var local = upi.split("@")[0].replace(/[._-]+/g, " ").trim();
+  if (/^\d+$/.test(local)) return "Mobile " + local;
+  return local.replace(/\b\w/g, function (c) { return c.toUpperCase(); }) || upi;
+}
+$("sendForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var upi = $("upiInput").value.trim().toLowerCase();
+  var amount = parseFloat($("amountInput").value);
+  var note = $("noteInput").value.trim();
+  var ok = true;
+  var upiPattern = /^[a-z0-9._-]{2,}@[a-z]{2,}$/;
+  var mobilePattern = /^[6-9]\d{9}$/;
+  if (!upiPattern.test(upi) && !mobilePattern.test(upi.replace(/\s/g, ""))) {
+    setError("upi", "Enter a valid UPI ID (name@bank) or 10-digit mobile number."); ok = false;
+  }
+  if (!amount || amount <= 0) { setError("amount", "Enter an amount greater than ₹0."); ok = false; }
+  else if (amount > 100000) { setError("amount", "UPI limit is ₹1,00,000 per transaction."); ok = false; }
+  else if (amount > state.balance) { setError("amount", "Amount is more than your balance of " + inr(state.balance) + "."); ok = false; }
+  if (!ok) return;
+  state.pending = { upi: upi, amount: amount, note: note || "UPI payment", name: nameFromUpi(upi) };
+  openConfirm();
+});
+
+function openSheet(html) { $("sheet").innerHTML = html; $("overlay").classList.add("open"); }
+function closeSheet() { $("overlay").classList.remove("open"); state.pending = null; }
+$("overlay").addEventListener("click", function (e) { if (e.target === $("overlay")) closeSheet(); });
+document.addEventListener("keydown", function (e) {
+  if (e.key === "Escape" && $("overlay").classList.contains("open")) closeSheet();
+});
+
+function openConfirm() {
+  var p = state.pending;
+  openSheet(
+    '<div class="grabber"></div>' +
+    '<h3 id="sheetTitle">Confirm payment</h3>' +
+    '<p class="sheet-sub">Check the details before you pay</p>' +
+    '<p class="confirm-amount">' + inr(p.amount) + "</p>" +
+    '<p class="confirm-to">to <strong>' + escapeHtml(p.name) + "</strong></p>" +
+    '<dl class="detail-list">' +
+      "<div><dt>UPI ID</dt><dd>" + escapeHtml(p.upi) + "</dd></div>" +
+      "<div><dt>Note</dt><dd>" + escapeHtml(p.note) + "</dd></div>" +
+      "<div><dt>From</dt><dd>HDFC Bank ···· 4821</dd></div>" +
+      "<div><dt>Fee</dt><dd>₹0</dd></div>" +
+    "</dl>" +
+    '<div class="btn-row">' +
+      '<button class="btn-ghost" id="cancelPay">Cancel</button>' +
+      '<button class="cta" id="confirmPay">Pay ' + inr(p.amount) + "</button>" +
+    "</div>"
+  );
+  $("cancelPay").addEventListener("click", closeSheet);
+  $("confirmPay").addEventListener("click", processPayment);
+  $("confirmPay").focus();
+}
+
+function processPayment() {
+  var p = state.pending;
+  var btn = $("confirmPay");
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner" aria-hidden="true"></span> Processing…';
+  $("cancelPay").disabled = true;
+  setTimeout(function () {
+    state.balance -= p.amount;
+    var initials = p.name.split(" ").map(function (w) { return w[0]; }).join("").slice(0, 2).toUpperCase();
+    transactions.unshift({
+      id: Date.now(), name: p.name, upi: p.upi, note: p.note,
+      amount: -p.amount, status: "success", when: "Just now",
+      initials: initials, color: "#6D28D9"
+    });
+    renderBalance();
+    renderTransactions();
+    $("txBadge").hidden = false;
+    var ref = "PM" + Math.floor(100000000 + Math.random() * 900000000);
+    openSheet(
+      '<div class="grabber"></div>' +
+      '<div class="success-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>' +
+      '<h3 id="sheetTitle">Payment successful</h3>' +
+      '<p class="sheet-sub">' + inr(p.amount) + " sent to " + escapeHtml(p.name) + "</p>" +
+      '<dl class="detail-list">' +
+        "<div><dt>UPI ID</dt><dd>" + escapeHtml(p.upi) + "</dd></div>" +
+        "<div><dt>Reference ID</dt><dd>" + ref + "</dd></div>" +
+        "<div><dt>New balance</dt><dd>" + (state.balanceHidden ? "Hidden" : inr(state.balance)) + "</dd></div>" +
+      "</dl>" +
+      '<div class="btn-row">' +
+        '<button class="btn-ghost" id="donePay">Done</button>' +
+        '<button class="cta" id="viewTx">View in History</button>' +
+      "</div>"
+    );
+    $("donePay").addEventListener("click", function () { closeSheet(); toast("Payment sent to " + p.name); });
+    $("viewTx").addEventListener("click", function () { closeSheet(); goTo("transactions"); });
+    $("upiInput").value = ""; $("amountInput").value = ""; $("noteInput").value = "";
+    state.pending = null;
+  }, 1100);
+}
+
+/* ---------- Cards: freeze + settings ---------- */
+$("freezeToggle").addEventListener("click", function () {
+  state.cardFrozen = !state.cardFrozen;
+  this.setAttribute("aria-checked", state.cardFrozen ? "true" : "false");
+  $("bankCard").classList.toggle("frozen", state.cardFrozen);
+  $("freezeHint").textContent = state.cardFrozen
+    ? "Card is frozen. All card payments are blocked; UPI still works."
+    : "Instantly block all card payments. UPI keeps working.";
+  toast(state.cardFrozen ? "Card frozen" : "Card active again");
+});
+document.querySelectorAll(".setting-switch").forEach(function (sw) {
+  sw.addEventListener("click", function () {
+    var on = sw.getAttribute("aria-checked") !== "true";
+    sw.setAttribute("aria-checked", on ? "true" : "false");
+    toast(sw.dataset.label + (on ? " on" : " off"));
+  });
+});
+var revealTimer = null;
+$("revealToggle").addEventListener("click", function () {
+  var on = this.getAttribute("aria-checked") !== "true";
+  this.setAttribute("aria-checked", on ? "true" : "false");
+  clearTimeout(revealTimer);
+  if (on) {
+    $("cardNumber").textContent = "6521  9084  2210  4821";
+    toast("Card number visible for 30 seconds");
+    var self = this;
+    revealTimer = setTimeout(function () {
+      self.setAttribute("aria-checked", "false");
+      $("cardNumber").innerHTML = "6521&nbsp;&nbsp;••••&nbsp;&nbsp;••••&nbsp;&nbsp;4821";
+    }, 30000);
+  } else {
+    $("cardNumber").innerHTML = "6521&nbsp;&nbsp;••••&nbsp;&nbsp;••••&nbsp;&nbsp;4821";
+  }
+});
+
+/* ---------- Init ---------- */
+renderBalance();
+renderTransactions();
+</script>
+</body>
+</html>
